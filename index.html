@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تأسیسات امام رضا – رایزر</title>
+<meta name="claude:search" content="برنامه فارسی مدیریت رایزرهای ساختمان بیمارستان. جستجوی رایزر یا بخش، نمایش روی نقشه با رنگ قرمز، ثبت و ویرایش رایزرها، ثبت هواساز و پمپ و اتصال به بخش‌ها، تنظیمات ظاهر.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2430;--mut:#6a7686;--pri:#1565c0;--bd:#d9dfe7;--red:#e53935;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--fs:16px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mut:#93a0b1;--pri:#64b5f6;--bd:#2c3745}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#1a222d;--tx:#e8edf3;--mut:#93a0b1;--pri:#64b5f6;--bd:#2c3745}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Vazirmatn,sans-serif;font-size:var(--fs);padding-bottom:70px}
+header{background:var(--pri);color:#fff;padding:14px 16px;font-weight:bold;position:sticky;top:0;z-index:5}
+.pad{padding:12px;max-width:760px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+input,select,button,textarea{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px;width:100%}
+button{background:var(--pri);color:#fff;border:0;cursor:pointer;width:auto;padding:9px 14px}
+button.s{background:var(--bd);color:var(--tx)}button.d{background:var(--red)}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.row>input{flex:1;min-width:120px}
+.chip{display:inline-block;background:var(--bd);border-radius:20px;padding:3px 11px;margin:3px;cursor:pointer}
+.chip.r{background:var(--red);color:#fff}
+nav{position:fixed;bottom:0;right:0;left:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;text-align:center;padding:10px 2px;font-size:.78em;color:var(--mut);cursor:pointer}nav a.on{color:var(--pri);font-weight:bold}
+nav a b{display:block;font-size:1.4em}
+.mapbox{overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:12px;max-height:68vh}
+.mut{color:var(--mut);font-size:.85em}h3{margin:6px 0}
+:root,:root[data-pal]{--tx:#eef6ff;--mut:#b6c9dd;--card:rgba(255,255,255,.12);--bd:rgba(255,255,255,.25);--pri:#29b6f6;--pri2:#0277bd;--g1:#04283f;--g2:#0a6a8a;--g3:#021622}
+:root[data-pal=forest]{--pri:#66bb6a;--pri2:#2e7d32;--g1:#0b2a1a;--g2:#1f6b45;--g3:#04150c}
+:root[data-pal=sunset]{--pri:#ff8a50;--pri2:#d84315;--g1:#3a1226;--g2:#b2442f;--g3:#1c0713}
+:root[data-pal=violet]{--pri:#b388ff;--pri2:#6a35d6;--g1:#1e1040;--g2:#5a3aa8;--g3:#0d0620}
+:root[data-pal=gold]{--pri:#ffd54f;--pri2:#ef8f00;--g1:#2b2108;--g2:#8a6516;--g3:#150f03}
+:root[data-pal=light]{--tx:#17304a;--mut:#4f6a85;--card:rgba(255,255,255,.55);--bd:rgba(255,255,255,.9);--pri:#0277bd;--pri2:#01579b;--g1:#dff1fb;--g2:#a9d6ee;--g3:#f4fbff}
+body{background:linear-gradient(160deg,var(--g1),var(--g2) 55%,var(--g3)) fixed;min-height:100vh;color:var(--tx)}
+#bg{position:fixed;inset:0;z-index:-1;opacity:.5;pointer-events:none}
+header{background:linear-gradient(135deg,var(--pri2),var(--pri));backdrop-filter:blur(14px);padding:18px 16px;font-size:1.25em;border-radius:0 0 26px 26px;box-shadow:0 8px 30px #0005;color:#fff;display:flex;align-items:center;gap:10px}
+header small{display:block;font-weight:normal;opacity:.85;font-size:.6em}
+.card,.mapbox{background:var(--card);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--bd);border-radius:20px;box-shadow:0 8px 28px #0003,inset 0 1px 0 #fff3}
+input,select{background:var(--card);backdrop-filter:blur(10px);border:1px solid var(--bd);color:var(--tx);border-radius:14px}
+select option{color:#111}input::placeholder{color:var(--mut)}
+button{background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff;border-radius:14px;box-shadow:0 4px 14px #0003;transition:.15s}button:active{transform:scale(.95)}
+button.s{background:var(--card);border:1px solid var(--bd);color:var(--tx)}button.d{background:linear-gradient(135deg,#b71c1c,#f44336)}
+.chip{background:var(--card);border:1px solid var(--bd);backdrop-filter:blur(8px)}.chip.r{background:linear-gradient(135deg,#c62828,#ff5252);border:0}
+nav{background:var(--card);backdrop-filter:blur(22px);border:1px solid var(--bd);border-radius:24px;right:10px;left:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));padding-bottom:0}
+nav a{color:var(--mut);border-radius:20px;margin:4px;transition:.2s}nav a.on{background:linear-gradient(135deg,var(--pri2),var(--pri));color:#fff}
+h3{display:flex;align-items:center;gap:6px}
+.pal{display:flex;gap:10px;flex-wrap:wrap}.sw{width:54px;height:54px;border-radius:16px;border:3px solid transparent;cursor:pointer;display:grid;place-items:center;font-size:.7em;color:#fff;text-shadow:0 1px 3px #0008}.sw.on{border-color:#fff;transform:scale(1.1)}
+.dev{text-align:center;background:linear-gradient(135deg,var(--card),transparent)}.av{width:84px;height:84px;margin:4px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:2.4em;background:linear-gradient(135deg,var(--pri2),var(--pri));box-shadow:0 0 0 5px var(--card),0 8px 24px #0006}
+.dev a{display:flex;justify-content:center;gap:8px;margin:8px 0;padding:10px;border-radius:14px;background:var(--card);border:1px solid var(--bd);color:var(--tx);text-decoration:none;direction:ltr}
+</style>
+</head>
+<body>
+<svg id="bg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs><g fill="none" stroke="url(#pg)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M-10 120H120V330H300V520H410"/><path d="M60 -10V200H250V420H40V610H210V810"/><path d="M330 -10V90H410"/><path d="M-10 700H120V610"/></g><g fill="#fff" fill-opacity=".3"><circle cx="120" cy="120" r="17"/><circle cx="300" cy="330" r="17"/><circle cx="250" cy="200" r="17"/><circle cx="40" cy="420" r="17"/><circle cx="210" cy="610" r="17"/></g></svg>
+<header><span style="font-size:1.8em">🏥</span><div>تأسیسات امام رضا – رایزر<small>🔧 مدیریت لوله‌کشی، رایزر و تأسیسات 💧🔥❄️</small></div><span style="margin-right:auto;font-size:.6em;background:#fff3;padding:5px 11px;border-radius:14px;white-space:nowrap">👨‍💻 علی عالمی</span></header>
+<div class="pad" id="app"></div>
+<nav id="nav"></nav>
+<script>
+const RAW={1:"جراحی مغز|رادیولوژی|MRI|رایزر آب سرد چیلر MRI (حساس)|آشپزخانه|تورکس|غدد",
+3:"رادیولوژی|فیزیوتراپی|MRI|آشپزخانه|غدد|تورکس|جراحی مغز",
+5:"جراحی مغز|طب هسته‌ای|فیزیوتراپی|آشپزخانه|غدد|تورکس",
+7:"رادیولوژی طبقه یک|فیزیوتراپی پذیرش|قسمتی از آشپزخانه|غدد|تورکس|جراحی مغز|طب هسته‌ای",
+10:"اتاق عمل طبقه یک|ICU ریه 2 اساتید|هواساز رختشورخانه|گوارش|راه‌پله بزرگ ورودی اتاق عمل اقبالی|رختشورخانه سرویس بهداشتی‌ها|EMT",
+12:"ENT|اتاق عمل طبقه یک (آنژیوگرافی)|کتابخانه همکف|تورکس|سرویس‌های خواهران و برادران ICU طبقه 2|غدد|مغز",
+14:"اتاق عمل طبقه یک|کتابخانه|سکته مغزی|رختشورخانه|گوارش|EMT|ICU 2 ریه",
+16:"اتاق عمل طبقه یک|سرویس جنب بوفه|گوارش|EMT|ICU ریه|عفونی",
+17:"آزمایشگاه و خونگیری|آزمایشگاه همکف پذیرش|داخلی ریه|اورولوژی|تروما|آزمایشگاه طبقه 1|اینتروفشن|زباله سوزی|سونوگرافی همکف",
+19:"آزمایشگاه طبقه 1|درمانگاه قدیم جنب تأسیسات|CT انژیو|داخلی ریه|اورولوژی|تروما",
+21:"داخلی ریه|نوار مغزی همکف|انبار دارویی|طب درد ورودی آزمایشگاه (در شیشه‌ای)|تروما|اورولوژی",
+23:"تروما|پاتولوژی|سرویس هاس تأسیسات|دفتر پرستاری همکف|داخلی ریه|اورولوژی",
+24:"نوار مغز سه عدد سرویس|سرویس‌های ICU مغز|نرس خواهران اتاق استراحت طبقه 1|نرس خواهران در سالن ICU ریه|ENT|گوارش|نوروزمین حیدر قربانی",
+26:"فک و صورت|ارتوپدی|اتاق عمل طبقه یک|اورژانس جدید اتاق عمل|کلیه|درآمد همکف|اعصاب",
+28:"اعصاب سرویس کادر|واحد درآمد و انفورماتیک همکف|CSR|سرویس خواهران اتاق عمل طبقه یک|فک و صورت طبقه 2|کلیه سرویس کادر",
+30:"اتاق عمل طبقه یک|اتاق عمل ارتوپدی|حوزه ریاست|CSR|اعصاب کلیه",
+32:"اتاق عمل طبقه یک|اساتید عفونی|دکتر ورشومی|کلیه|اعصاب|اتاق عمل ارتوپدی",
+33:"مهد کودک|جراحی 2|جراحی عروق|واحد آموزش طبقه 4",
+35:"مهد کودک|جراحی 2|جراحی عروق|واحد آموزش طبقه 4|داخلی جنرال",
+38:"",
+39:"اورژانس جدید|جراحی 2|سرویس درمانگاه قدیم|سانترال (اکسیژن)|تی‌شویی داخلی جنرال|واحد آموزش طبقه 4",
+40:"ارتوپدی|پاویون خواهران طبقه 4|اورژانس جدید|ICU اعصاب|جراحی 1",
+41:"جراحی 2|سنگ‌شکنی|آبدارخانه جنب داروخانه|اورژانس جدید|پاویون برادران و خواهران|ارتوپدی|داخلی جنرال|هواساز بغل سنگ‌شکنی|انبار دارو همکف|بایگانی داروخانه",
+44:"ICU اعصاب|آبدارخانه روبروی رحمانی|جنب هواساز اداری|قسمت اداری|پاویون خواهر و برادر|ارتوپدی|جراحی 1",
+46:"پشت بایگانی اداری|حسابداری|اورژانس جدید ورودی نگهبانان تریاژ پذیرش|پاویون برادران|ارتوپدی|جراحی 1 اتاق عمل طبقه 1"};
+const POS={35:[300,115],39:[462,110],41:[935,100],46:[1400,150],38:[465,300],33:[150,420],40:[1130,415],44:[1370,415],19:[180,690],28:[1130,690],32:[1370,690],17:[175,1035],21:[490,985],24:[805,1180],26:[1040,1180],30:[1370,1190],7:[410,1450],16:[1380,1475],3:[145,1575],12:[1125,1605],1:[140,1850],5:[400,2000],10:[1040,2035],14:[1355,1990]};
+const LINES=[[305,190,1250,190],[305,75,305,730],[150,462,305,462],[150,728,300,728],[462,70,462,330],[932,60,932,190],[1250,190,1250,2212],[1095,455,1415,455],[1095,732,1415,732],[1250,1225,1415,1225],[1250,1515,1415,1515],[1090,1655,1250,1655],[1250,1940,1415,1940],[290,1080,1250,1080],[450,945,450,1080],[765,1080,765,1215],[1085,1090,1085,1220],[285,945,285,2170],[135,1075,285,1075],[285,1485,435,1485],[125,1615,275,1615],[115,1895,1250,1895],[427,1910,427,2040],[1080,1940,1080,2075]];
+let S={risers:{},eq:[],hl:[],q:"",tab:"search",cur:1,fs:16,theme:"auto",dev:{n:"علی عالمی",p:"09147619307",e:"ali.tab77.1366@gmail.com"}};
+function seed(){for(const k in RAW)S.risers[k]=RAW[k]?RAW[k].split("|"):[]}
+try{const t=localStorage.getItem("risers");if(t)S=Object.assign(S,JSON.parse(t));else seed()}catch(e){seed()}
+function save(){try{localStorage.setItem("risers",JSON.stringify(S))}catch(e){}}
+function apply(){const r=document.documentElement;r.style.setProperty("--fs",S.fs+"px");r.setAttribute("data-pal",S.pal||"ocean")}
+const PALS=[["ocean","🌊","#0277bd"],["forest","🌿","#2e7d32"],["sunset","🌅","#d84315"],["violet","🔮","#6a35d6"],["gold","✨","#ef8f00"],["light","☀️","#90caf9"]];
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fa=s=>s.replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/ي/g,"ی").replace(/ك/g,"ک").toLowerCase();
+const rid=k=>Object.keys(S.risers).sort((a,b)=>a-b);
+function go(t){S.tab=t;render()}
+function show(ids){S.hl=ids.map(String);go("map")}
+function search(q){q=fa(q.trim());if(!q)return{r:[],s:[]};
+ if(/^\d+a?$/.test(q)){const k=q.replace("a","");return{r:S.risers[k]?[k]:[],s:[]}}
+ const m={};for(const k of rid())for(const s of S.risers[k])if(fa(s).includes(q))(m[s]=m[s]||[]).push(k);
+ return{r:[],s:Object.entries(m)}}
+function vSearch(){const res=search(S.q);let h=`<div class="card"><input id="q" placeholder="شماره رایزر یا نام بخش را جستجو کنید…" value="${esc(S.q)}"></div><div id="res">`;
+ if(S.q&&!res.r.length&&!res.s.length)h+='<div class="card mut">نتیجه‌ای پیدا نشد.</div>';
+ res.r.forEach(k=>{h+=`<div class="card"><h3>رایزر شماره ${k}</h3>${S.risers[k].map(s=>`<span class="chip" onclick="pick('${esc(s)}')">${esc(s)}</span>`).join("")||'<span class="mut">بخشی ثبت نشده</span>'}${eqFor(k)}</div>`});
+ res.s.forEach(([s,ks])=>{h+=`<div class="card"><h3>${esc(s)}</h3><span class="mut">رایزرها:</span> ${ks.map(k=>`<span class="chip r" onclick="S.q='${k}';render()">${k}</span>`).join("")}</div>`});
+ h+=`</div>`;const ids=res.r.length?res.r:[...new Set(res.s.flatMap(x=>x[1]))];
+ if(ids.length)h+=`<button onclick="show([${ids.map(i=>`'${i}'`)}])" style="position:fixed;bottom:74px;left:12px;right:12px;width:auto;box-shadow:0 3px 10px #0004">📍 نمایش در نقشه (${ids.length} رایزر)</button>`;
+ return h}
+function eqFor(k){const e=S.eq.filter(x=>(x.risers||[]).includes(String(k)));return e.length?`<div class="mut" style="margin-top:8px">تجهیزات: ${e.map(x=>esc(x.name+" ("+x.type+(x.use?"، "+x.use:"")+")")).join("، ")}</div>`:""}
+function pick(s){S.q=s;render()}
+function vMap(){const hl=S.hl;let svg=`<svg id="ms" viewBox="${vbs()}" style="width:100%;height:100%;direction:ltr;touch-action:none"><g stroke="#888" stroke-width="5" fill="none">${LINES.map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}"/>`).join("")}</g>`;
+ for(const k in POS){const [x,y]=POS[k],on=hl.includes(k);svg+=`<g onclick="info('${k}')" style="cursor:pointer">${on?`<circle cx="${x}" cy="${y}" r="62" fill="#e5393533" stroke="#e53935" stroke-width="12"><animate attributeName="r" values="42;92;42" dur="1.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.35;1" dur="1.1s" repeatCount="indefinite"/></circle><circle cx="${x}" cy="${y}" r="22" fill="#e53935"><animate attributeName="r" values="16;32;16" dur="1.1s" repeatCount="indefinite"/></circle>`:""}<text x="${x}" y="${y-(on?75:12)}" font-size="${on?80:64}" font-weight="bold" text-anchor="middle" fill="${on?"#e53935":"currentColor"}">${k==14?"14a":k}</text></g>`}
+ svg+=`</svg>`;
+ return `<div class="row"><b>نقشه کانال‌ها</b><button class="s" onclick="S.hl=[];render()">پاک کردن علامت‌ها</button><button class="s" onclick="S.vb=null;render()">⤢ کل نقشه</button><button class="s" onclick="zm(.7)">＋</button><button class="s" onclick="zm(1.4)">－</button></div>
+ <div class="mapbox" style="color:var(--tx);height:calc(100vh - 270px);min-height:300px;overflow:hidden">${svg}</div><div id="inf" class="card" style="margin-top:8px">${hl.length?"رایزرهای قرمز: "+hl.join("، "):'<span class="mut">روی شماره هر رایزر بزنید تا بخش‌هایش را ببینید.</span>'}</div>`}
+function info(k){S.hl=S.hl.includes(k)?S.hl:[...S.hl,k];$("#inf").innerHTML=`<h3>رایزر ${k}</h3>`+S.risers[k].map(s=>`<span class="chip">${esc(s)}</span>`).join("");render(true,k)}
+function vEq(){let h=`<div class="card"><h3>🔧 ثبت تجهیز جدید</h3>
+ <div class="row"><input id="en" placeholder="نام (مثلاً هواساز ۱)"><select id="et" style="flex:1"><option>هواساز</option><option>پمپ</option><option>چیلر</option><option>سایر</option></select></div>
+ <div class="row"><input id="eu" placeholder="کاربرد: گرمایش / سرمایش / …"></div>
+ <div class="row"><input id="er" placeholder="شماره رایزرهای مرتبط (با کاما) مثل 1,3,5"></div>
+ <div class="row"><input id="es" placeholder="بخش‌ها / طبقات مرتبط (با کاما)"></div>
+ <button onclick="addEq()">افزودن</button></div>`;
+ S.eq.forEach((e,i)=>{h+=`<div class="card"><b>${esc(e.name)}</b> <span class="mut">${esc(e.type)} ${e.use?"· "+esc(e.use):""}</span>
+ <div>رایزرها: ${(e.risers||[]).map(k=>`<span class="chip r" onclick="S.q='${k}';go('search')">${k}</span>`).join("")||"—"}</div>
+ <div>بخش‌ها: ${(e.sections||[]).map(s=>`<span class="chip" onclick="S.q='${esc(s)}';go('search')">${esc(s)}</span>`).join("")||"—"}</div>
+ <div class="row" style="margin-top:6px"><button class="s" onclick="show(S.eq[${i}].risers)">📍 نقشه</button><button class="d" onclick="S.eq.splice(${i},1);save();render()">حذف</button></div></div>`});
+ return h}
+function addEq(){const sp=v=>v.split(/[,،]/).map(x=>x.trim()).filter(Boolean);const n=$("#en").value.trim();if(!n)return;
+ S.eq.push({name:n,type:$("#et").value,use:$("#eu").value.trim(),risers:sp($("#er").value),sections:sp($("#es").value)});save();render()}
+function vEdit(){const k=S.cur,l=S.risers[k]||[];
+ return `<div class="card"><div class="row"><select id="rs" onchange="S.cur=this.value;render()">${rid().map(x=>`<option ${x==k?"selected":""}>${x}</option>`).join("")}</select><button class="d" onclick="delR()">حذف رایزر</button></div>
+ <div class="row"><input id="nr" placeholder="شماره رایزر جدید"><button onclick="addR()">افزودن رایزر</button></div></div>
+ <div class="card"><h3>بخش‌های رایزر ${k}</h3>${l.map((s,i)=>`<div class="row"><input value="${esc(s)}" onchange="S.risers[${k}][${i}]=this.value;save()"><button class="d" onclick="S.risers[${k}].splice(${i},1);save();render()">✕</button></div>`).join("")}
+ <div class="row"><input id="ns" placeholder="بخش جدید"><button onclick="addS()">افزودن</button></div></div>`}
+function addS(){const v=$("#ns").value.trim();if(v){S.risers[S.cur].push(v);save();render()}}
+function addR(){const v=$("#nr").value.trim();if(v&&!S.risers[v]){S.risers[v]=[];S.cur=v;save();render()}}
+function delR(){if(confirm("رایزر "+S.cur+" حذف شود؟")){delete S.risers[S.cur];S.cur=rid()[0];save();render()}}
+function vSet(){return `<div class="card"><h3>🎨 ظاهر و تم‌ها</h3><div class="pal">${PALS.map(p=>`<div class="sw ${(S.pal||"ocean")==p[0]?"on":""}" style="background:${p[2]}" onclick="S.pal='${p[0]}';save();apply();render()">${p[1]}</div>`).join("")}</div><p class="mut">🎨 یک تم انتخاب کنید</p>
+ <div class="row"><span>اندازه نوشته: ${S.fs}</span><input type="range" min="12" max="26" value="${S.fs}" oninput="S.fs=+this.value;save();apply()" onchange="render()"></div></div>
+ <div class="card"><h3>💾 داده‌ها</h3><div class="row"><button onclick="exp()">⬇ خروجی JSON</button><button class="s" onclick="$('#imp').click()">⬆ ورود JSON</button><button class="d" onclick="if(confirm('بازنشانی به داده‌های اولیه؟')){S.risers={};S.eq=[];seed();save();render()}">بازنشانی</button></div><input id="imp" type="file" accept=".json" style="display:none" onchange="imp(this)"></div>
+ <div class="card dev"><div class="av">👨‍💻</div><h3 style="justify-content:center">${esc(S.dev.n)}</h3><div class="mut">توسعه‌دهنده و طراح برنامه ⚙️</div><a href="tel:${S.dev.p}">📞 ${S.dev.p}</a><a href="mailto:${S.dev.e}">✉️ ${S.dev.e}</a><div class="mut">ساخته‌شده با ❤️</div></div>`}
+function exp(){const a=document.createElement("a");a.href="data:application/json;charset=utf-8,"+encodeURIComponent(JSON.stringify({risers:S.risers,eq:S.eq}));a.download="risers.json";a.click()}
+function imp(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(d.risers)S.risers=d.risers;if(d.eq)S.eq=d.eq;save();render()}catch(e){alert("فایل نامعتبر است")}};r.readAsText(f)}
+const vbs=()=>(S.vb=S.vb||[0,0,1666,2212]).join(" ");
+function zf(f){const b=S.vb=S.vb||[0,0,1666,2212],cx=b[0]+b[2]/2,cy=b[1]+b[3]/2,w=Math.min(2600,Math.max(260,b[2]*f)),k=w/b[2];b[2]=w;b[3]*=k;b[0]=cx-b[2]/2;b[1]=cy-b[3]/2}
+function zm(f){zf(f);$("#ms").setAttribute("viewBox",vbs())}
+function gest(){const s=$("#ms"),P={};let d0=0;const sc=()=>{const r=s.getBoundingClientRect(),b=S.vb;return Math.max(b[2]/r.width,b[3]/r.height)},set=()=>s.setAttribute("viewBox",S.vb.join(" "));
+s.onpointerdown=e=>{P[e.pointerId]=[e.clientX,e.clientY];d0=0};
+s.onpointermove=e=>{const p=P[e.pointerId];if(!p)return;const ids=Object.keys(P);if(ids.length==1){const k=sc();S.vb[0]-=(e.clientX-p[0])*k;S.vb[1]-=(e.clientY-p[1])*k;P[e.pointerId]=[e.clientX,e.clientY]}else{P[e.pointerId]=[e.clientX,e.clientY];const a=P[ids[0]],b=P[ids[1]],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0)zf(d0/d);d0=d}set()};
+s.onpointerup=s.onpointercancel=e=>{delete P[e.pointerId];d0=0};
+s.onwheel=e=>{e.preventDefault();zf(e.deltaY>0?1.15:.87);set()}}
+const TABS=[["search","🔍","جستجو"],["map","🗺️","نقشه"],["eq","🔧","تجهیزات"],["edit","✏️","ویرایش"],["set","⚙️","تنظیمات"]];
+function render(keep){$("#nav").innerHTML=TABS.map(t=>`<a class="${S.tab==t[0]?"on":""}" onclick="go('${t[0]}')"><b>${t[1]}</b>${t[2]}</a>`).join("");
+ const v={search:vSearch,map:vMap,eq:vEq,edit:vEdit,set:vSet}[S.tab]();if(keep===true&&S.tab=="map"){const i=$("#inf").innerHTML;$("#app").innerHTML=v;$("#inf").innerHTML=i}else $("#app").innerHTML=v;
+ if(S.tab=="map"&&$("#ms"))gest();const q=$("#q");if(q){q.oninput=e=>{S.q=e.target.value;const p=e.target.selectionStart;render();const n=$("#q");n.focus();n.setSelectionRange(p,p)}}}
+apply();render();
+</script>
+</body>
+</html>
