@@ -1,57 +1,61 @@
 name: Build Android APK
-
 on:
   push:
     branches: [main]
   workflow_dispatch:
-
-permissions:
-  contents: read
-
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Verify project files
+      - uses: actions/checkout@v4
+      - name: Verify offline web app sources
         run: |
-          test -f www/index.html
-          test -f package.json
-          test -f capacitor.config.json
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+          test -s www/index.html
+          test -s www/pay.js
+          ! grep -Eiq 'https?://|fetch[[:space:]]*\\(|XMLHttpRequest|WebSocket' www/index.html www/pay.js
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-
-      - name: Create Android project
-        run: npx cap add android
-
-      - name: Sync web app to Android
-        run: npx cap sync android
-
-      - name: Build debug APK
+      - run: npm install --no-audit --no-fund
+      - run: npx cap add android
+      - run: npx cap sync android
+      - name: Generate launcher icons
         run: |
-          cd android
-          chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+          python3 -m pip install --user pillow cairosvg
+          mkdir -p android/app/src/main/res/values
+          cat > /tmp/make_icons.py <<'PY'
+          import os, cairosvg
+          from PIL import Image
+          svg = open('icon.svg', encoding='utf-8').read()
+          sizes = {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}
+          root='android/app/src/main/res'
+          for density,size in sizes.items():
+              d=os.path.join(root,'mipmap-'+density); os.makedirs(d,exist_ok=True)
+              png=cairosvg.svg2png(bytestring=svg.encode(),output_width=size,output_height=size)
+              p=os.path.join(d,'ic_launcher.png'); open(p,'wb').write(png)
+              open(os.path.join(d,'ic_launcher_round.png'),'wb').write(png)
+              fg=cairosvg.svg2png(bytestring=svg.encode(),output_width= size*2,output_height=size*2)
+              open(os.path.join(d,'ic_launcher_foreground.png'),'wb').write(fg)
+          open(os.path.join(root,'values','ic_launcher_background.xml'),'w').write('<resources><color name="ic_launcher_background">#0B5368</color></resources>')
+          PY
+          python3 /tmp/make_icons.py
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'XML'
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+            <background android:drawable="@color/ic_launcher_background"/>
+            <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          XML
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+      - name: Set Persian app name
+        run: |
+          sed -i 's|<string name="app_name">.*</string>|<string name="app_name">تأسیسات امام رضا رایزر</string>|; s|<string name="title_activity_main">.*</string>|<string name="title_activity_main">تأسیسات امام رضا رایزر</string>|' android/app/src/main/res/values/strings.xml
+      - name: Build
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon --stacktrace
+      - uses: actions/upload-artifact@v4
         with:
           name: riser-app-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 7
